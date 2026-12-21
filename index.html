@@ -45,6 +45,7 @@ let W=innerWidth,H=innerHeight;
 const player={x:0,y:0};
 let playerHP=500;
 let playerMaxHP=500;
+let playerDead=false;
 let enemyAttackTimer=0; 
 const camera={x:0,y:0};
 let dx=0,dy=0;
@@ -195,6 +196,7 @@ function attack(){
 
  function updateEnemies(){
   enemies.forEach(e=>{
+    if(playerDead)return;
     if(e.hp<=0)return;
 
     const vx=player.x-e.x;
@@ -208,6 +210,13 @@ function attack(){
 
     if(dist<=70 && enemyAttackTimer<=0){
       playerHP=Math.max(0,playerHP-10);
+      if(playerHP<=0){
+  playerDead=true;
+  dx=0;
+  dy=0;
+  message="关羽阵亡！";
+  messageTimer=999999;
+}
       enemyAttackTimer=60;
       message="关羽受到敌军攻击！";
       messageTimer=60;
