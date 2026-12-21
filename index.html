@@ -53,6 +53,7 @@ let enemyAttackTimer=0;
 const camera={x:0,y:0};
 let dx=0,dy=0;
 let attackTimer=0;
+  let skill2Cooldown=0;
 let message="";
 let messageTimer=0;
 
@@ -216,9 +217,10 @@ function attack(){
   message=hit>0?"青龙旋风斩命中 "+hit+" 个敌军！":"附近没有敌军！";
   messageTimer=60;
     }
+  
 function skill2(){
-  if(playerDead)return;
-
+  if(playerDead || skill2Cooldown>0)return;
+  skill2Cooldown=180;
   const vx=dx||1;
   const vy=dy||0;
 
@@ -302,6 +304,7 @@ if(playerDead){
 }
   
   if(attackTimer>0)attackTimer--;
+  if(skill2Cooldown>0)skill2Cooldown--;
   if(messageTimer>0){
     ctx.fillStyle="#fff";
     ctx.font="bold 20px Arial";
