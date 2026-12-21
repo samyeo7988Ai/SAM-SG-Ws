@@ -202,7 +202,7 @@ function frame(){
     if(e.hp>0)hero(e.x,e.y,e.c,"敌军",false,e.hp,e.maxHp);
   });
 
-  hero(0,0,"#2879ee","关羽",true);
+  hero(player.x,player.y,"#2879ee","关羽",true);
 
   if(attackTimer>0)attackTimer--;
   if(messageTimer>0){
