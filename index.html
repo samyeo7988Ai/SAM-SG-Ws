@@ -128,7 +128,7 @@ function drawWeapon(p){
 }
 
 function hero(x,y,color,name,isPlayer=false,hp=100,maxHp=100){
-  let p=iso(x,y);
+  let p=isPlayer?{x:W/2,y:H/2}:iso(x,y);
 
   ctx.fillStyle="#0008";
   ctx.beginPath();
