@@ -169,14 +169,15 @@ function attack(){
 
   for(const e of enemies){
     if(e.hp<=0)continue;
-    const d=Math.hypot(e.x-player.x,e.y-player.y);
+    const ep=iso(e.x,e.y);
+    const d=Math.hypot(ep.x-W/2,ep.y-H/2);
     if(d<best){
       best=d;
       target=e;
     }
   }
 
-  if(!target || best>125){
+  if(!target || best>100){
     message="附近没有敌军！";
     messageTimer=60;
     return;
