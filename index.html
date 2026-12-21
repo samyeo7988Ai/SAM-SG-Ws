@@ -190,6 +190,20 @@ function attack(){
   messageTimer=60;
 }
 
+  function updateEnemies(){
+  enemies.forEach(e=>{
+    if(e.hp<=0)return;
+
+    const vx=player.x-e.x;
+    const vy=player.y-e.y;
+    const dist=Math.hypot(vx,vy);
+
+    if(dist>55){
+      e.x+=(vx/dist)*0.8;
+      e.y+=(vy/dist)*0.8;
+    }
+  });
+}
 function frame(){
   W=innerWidth;
   H=innerHeight;
@@ -227,7 +241,9 @@ function move(){
 }
 
 function movementLoop(){
+  updateEnemies();
   move();
+  
   requestAnimationFrame(movementLoop);
 }
 
