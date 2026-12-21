@@ -43,6 +43,8 @@ addEventListener("resize",resize);
 
 let W=innerWidth,H=innerHeight;
 const player={x:0,y:0};
+let playerHP=500;
+let playerMaxHP=500;
 const camera={x:0,y:0};
 let dx=0,dy=0;
 let attackTimer=0;
@@ -219,7 +221,11 @@ function frame(){
   });
 
   hero(player.x,player.y,"#2879ee","关羽",true);
-
+    ctx.fillStyle="#222";
+    ctx.fillRect(W/2-30,H/2-65,60,7);
+    ctx.fillStyle="#22cc55";
+    ctx.fillRect(W/2-30,H/2-65,60*(playerHP/playerMaxHP),7);
+  
   if(attackTimer>0)attackTimer--;
   if(messageTimer>0){
     ctx.fillStyle="#fff";
