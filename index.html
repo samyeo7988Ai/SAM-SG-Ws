@@ -27,6 +27,9 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none}
 <button class="skill">技能1</button>
 <button class="skill">技能2</button>
 </div>
+  <button id="reviveButton" style="display:none;position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);padding:15px 30px;background:#d69b24;color:white;font-size:20px;border:2px solid white;border-radius:12px;">
+重新复活
+</button>
 <div id="hint">拖动左边摇杆移动英雄</div>
 
 <script>
@@ -244,6 +247,9 @@ function frame(){
     ctx.fillRect(W/2-30,H/2-65,60,7);
     ctx.fillStyle="#22cc55";
     ctx.fillRect(W/2-30,H/2-65,60*(playerHP/playerMaxHP),7);
+if(playerDead){
+  document.getElementById("reviveButton").style.display="block";
+}
   
   if(attackTimer>0)attackTimer--;
   if(messageTimer>0){
@@ -315,7 +321,15 @@ joy.addEventListener("pointerup",stop);
 joy.addEventListener("pointercancel",stop);
 
 document.querySelector(".skill").addEventListener("click",attack);
-
+document.getElementById("reviveButton").addEventListener("click",()=>{
+  playerHP=playerMaxHP;
+  playerDead=false;
+  enemyAttackTimer=0;
+  document.getElementById("reviveButton").style.display="none";
+  message="关羽已复活！";
+  messageTimer=60;
+});
+  
 frame();
 movementLoop();
 </script>
