@@ -196,6 +196,26 @@ function attack(){
   message=target.hp===0?"敌军已击败！":"青龙偃月刀命中！";
   messageTimer=60;
 }
+  function skill1(){
+  if(playerDead)return;
+
+  let hit=0;
+
+  enemies.forEach(e=>{
+    if(e.hp<=0)return;
+
+    const ep=iso(e.x,e.y);
+    const d=Math.hypot(ep.x-W/2,ep.y-H/2);
+
+    if(d<=150){
+      e.hp=Math.max(0,e.hp-60);
+      hit++;
+    }
+  });
+
+  message=hit>0?"青龙旋风斩命中 "+hit+" 个敌军！":"附近没有敌军！";
+  messageTimer=60;
+}
 
  function updateEnemies(){
   enemies.forEach(e=>{
@@ -321,7 +341,8 @@ joy.addEventListener("pointerup",stop);
 joy.addEventListener("pointercancel",stop);
 
 document.querySelector(".skill").addEventListener("click",attack);
-document.getElementById("reviveButton").addEventListener("click",()=>{
+document.querySelectorAll(".skill")[1].addEventListener("click",skill1);
+  document.getElementById("reviveButton").addEventListener("click",()=>{
   playerHP=playerMaxHP;
   playerDead=false;
   enemyAttackTimer=0;
