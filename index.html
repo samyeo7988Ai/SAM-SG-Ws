@@ -43,6 +43,7 @@ addEventListener("resize",resize);
 
 let W=innerWidth,H=innerHeight;
 const player={x:0,y:0};
+const camera={x:0,y:0};
 let dx=0,dy=0;
 let attackTimer=0;
 let message="";
@@ -57,8 +58,8 @@ const enemies=[
 
 function iso(x,y){
   return {
-    x:W/2+(x-y)*0.8-player.x*0.8,
-    y:H/2+(x+y)*0.42-player.y*0.42
+    x:W/2+(x-y)*0.8-camera.x*0.8,
+    y:H/2+(x+y)*0.42-camera.y*0.42
   };
 }
 
@@ -219,6 +220,9 @@ function frame(){
 function move(){
   player.x+=dx*3;
   player.y+=dy*3;
+
+  camera.x+=(player.x-camera.x)*0.12;
+  camera.y+=(player.y-camera.y)*0.12;
 }
 
 function movementLoop(){
