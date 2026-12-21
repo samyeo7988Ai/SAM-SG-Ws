@@ -215,6 +215,7 @@ function attack(){
 
   message=hit>0?"青龙旋风斩命中 "+hit+" 个敌军！":"附近没有敌军！";
   messageTimer=60;
+    }
 function skill2(){
   if(playerDead)return;
 
@@ -244,7 +245,7 @@ function skill2(){
   message=hit>0?"青龙冲锋命中 "+hit+" 个敌军！":"青龙冲锋！";
   messageTimer=60;
 }
-  }
+  
 
  function updateEnemies(){
   enemies.forEach(e=>{
