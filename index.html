@@ -315,8 +315,8 @@ if(dist>55){
   e.y+=(vy/dist)*step;
 }
 
-if(screenDist<=35 && enemyAttackTimer<=0){
-      playerHP=Math.max(0,playerHP-10);
+if(dist<=60 && enemyAttackTimer<=0){
+    playerHP=Math.max(0,playerHP-10);
       if(playerHP<=0){
   playerDead=true;
   dx=0;
