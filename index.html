@@ -59,6 +59,7 @@ let playerDead=false;
 let enemyAttackTimer=0; 
 let enemyAttackEffectTimer=0;  
 let playerHitShakeTimer=0;
+let screenHitEffectTimer=0; 
 const camera={x:0,y:0};
 let dx=0,dy=0;
 let attackTimer=0;
@@ -329,6 +330,7 @@ if(dist<=60 && enemyAttackTimer<=0){
       enemyAttackTimer=60;
       enemyAttackEffectTimer=12;
       playerHitShakeTimer=18;
+      screenHitEffectTimer=15;
       message="关羽受到敌军攻击！";
       messageTimer=60;
     }
@@ -437,7 +439,17 @@ skill2Button.disabled=skill2Cooldown>0;
     ctx.fillText(message,W/2,100);
     messageTimer--;
   }
-
+if(screenHitEffectTimer>0){
+  ctx.save();
+  ctx.globalAlpha=screenHitEffectTimer/15*0.7;
+  ctx.strokeStyle="#ff0000";
+  ctx.lineWidth=35;
+  ctx.shadowColor="#ff0000";
+  ctx.shadowBlur=30;
+  ctx.strokeRect(0,0,W,H);
+  ctx.restore();
+  screenHitEffectTimer--;
+}
   requestAnimationFrame(frame);
 }
 
