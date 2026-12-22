@@ -89,8 +89,8 @@ function iso(x,y){
 function ground(){
   ctx.fillStyle="#345d32";
   ctx.fillRect(0,0,W,H);
-  for(let x=-1000;x<1000;x+=80){
-    for(let y=-1000;y<1000;y+=80){
+  for(let x=camera.x-1200;x<camera.x+1200;x+=80){
+  for(let y=camera.y-1200;y<camera.y+1200;y+=80){
       let p=iso(x,y);
       ctx.beginPath();
       ctx.moveTo(p.x,p.y);
