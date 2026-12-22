@@ -304,15 +304,17 @@ function skill2(){
 }
 
     const vx=player.x-e.x;
-    const vy=player.y-e.y;
-    const dist=Math.hypot(vx,vy);
+const vy=player.y-e.y;
+const dist=Math.hypot(vx,vy);
+const ep=iso(e.x,e.y);
+const screenDist=Math.hypot(ep.x-W/2,ep.y-H/2);
 
-    if(dist>55){
-      e.x+=(vx/dist)*0.8;
-      e.y+=(vy/dist)*0.8;
-    }
+if(dist>55){
+  e.x+=(vx/dist)*0.8;
+  e.y+=(vy/dist)*0.8;
+}
 
-    if(dist<=70 && enemyAttackTimer<=0){
+if(screenDist<=35 && enemyAttackTimer<=0){
       playerHP=Math.max(0,playerHP-10);
       if(playerHP<=0){
   playerDead=true;
