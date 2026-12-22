@@ -54,6 +54,7 @@ const camera={x:0,y:0};
 let dx=0,dy=0;
 let attackTimer=0;
   let skill2Cooldown=0;
+  let skill2EffectTimer=0;
 let message="";
 let messageTimer=0;
 
@@ -221,6 +222,7 @@ function attack(){
 function skill2(){
   if(playerDead || skill2Cooldown>0)return;
   skill2Cooldown=180;
+ skill2EffectTimer=18;
   const vx=dx||1;
   const vy=dy||0;
 
@@ -295,6 +297,19 @@ function frame(){
   });
 
   hero(player.x,player.y,"#2879ee","关羽",true);
+    if(skill2EffectTimer>0){
+  ctx.save();
+  ctx.globalAlpha=skill2EffectTimer/18;
+  ctx.strokeStyle="#00ccff";
+  ctx.lineWidth=8;
+  ctx.shadowColor="#00ccff";
+  ctx.shadowBlur=20;
+  ctx.beginPath();
+  ctx.ellipse(W/2,H/2,35,22,0,0,Math.PI*2);
+  ctx.stroke();
+  ctx.restore();
+  skill2EffectTimer--;
+}
     ctx.fillStyle="#222";
     ctx.fillRect(W/2-30,H/2-65,60,7);
     ctx.fillStyle="#22cc55";
