@@ -246,7 +246,7 @@ function attack(){
     const d=Math.hypot(ep.x-W/2,ep.y-H/2);
 
     if(d<=260){
-      damageEnemy(e,60);
+      damageEnemy(e,60+(playerLevel-1)*10);
       hit++;
     }
   });
