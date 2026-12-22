@@ -42,9 +42,7 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none}
 <button id="buyWeapon">购买</button>
 <button id="closeShop">关闭</button>
 </div>
- <button id="shopButton" style="position:absolute;top:15px;right:15px;z-index:10;padding:12px;background:#b8860b;color:white;border:2px solid gold;border-radius:10px;font-weight:bold;">
-装备商店
-</button> 
+ 
 <div id="hint">拖动左边摇杆移动英雄</div>
 
 <script>
@@ -549,7 +547,10 @@ document.getElementById("shopButton").addEventListener("click",()=>{
 });
 
 document.getElementById("closeShop").addEventListener("click",()=>{
-  document.getElementById("buyWeapon").addEventListener("click",()=>{
+  document.getElementById("shopPanel").style.display="none";
+});
+
+document.getElementById("buyWeapon").addEventListener("click",()=>{
   if(weaponUpgraded){
     message="已经拥有强化版青龙偃月刀！";
     messageTimer=60;
