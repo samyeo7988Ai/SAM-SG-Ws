@@ -44,6 +44,11 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none}
 <p>价格：80 金币</p>
 <p>最大生命值 +100</p>
 <button id="buyArmor" style="display:block;width:100%;padding:15px;margin:12px 0;background:#168044;color:white;border:3px solid gold;border-radius:10px;font-size:20px;font-weight:bold;position:relative;z-index:30;">购买青龙战甲（80金币）</button>
+<hr>
+<p>🐎 赤兔战靴</p>
+<p>价格：60 金币</p>
+<p>移动速度 +50%</p>
+<button id="buyBoots">购买赤兔战靴（60金币）</button>
 <button id="closeShop">关闭</button>
 </div>
  
@@ -74,6 +79,8 @@ let playerNextExp=100;
 let playerAttackDamage=35; 
 let playerGold=0; 
 let weaponUpgraded=false; 
+let bootsUpgraded=false; 
+let playerMoveSpeed=3;
 let armorUpgraded=false;
 let playerDead=false;
 let enemyAttackTimer=0; 
@@ -479,9 +486,8 @@ if(screenHitEffectTimer>0){
 }
 
 function move(){
-  player.x+=dx*3;
-  player.y+=dy*3;
-
+  player.x+=dx*playerMoveSpeed;
+player.y+=dy*playerMoveSpeed;
  camera.x=player.x;
  camera.y=player.y;
 }
@@ -598,6 +604,26 @@ document.getElementById("buyArmor").addEventListener("click",()=>{
   document.getElementById("buyArmor").innerText="已购买";
 });
 
+  document.getElementById("buyBoots").addEventListener("click",()=>{
+  if(bootsUpgraded){
+    message="已经拥有赤兔战靴！";
+    messageTimer=60;
+    return;
+  }
+
+  if(playerGold<60){
+    message="金币不足，需要60金币！";
+    messageTimer=60;
+    return;
+  }
+
+  playerGold-=60;
+  playerMoveSpeed=4.5;
+  bootsUpgraded=true;
+  message="赤兔战靴购买成功！移动速度提升50%！";
+  messageTimer=90;
+  document.getElementById("buyBoots").innerText="已购买";
+});
 frame();
 movementLoop();
 </script>
