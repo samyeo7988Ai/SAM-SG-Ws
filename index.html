@@ -30,6 +30,21 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none}
   <button id="reviveButton" style="display:none;position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);padding:15px 30px;background:#d69b24;color:white;font-size:20px;border:2px solid white;border-radius:12px;">
 重新复活
 </button>
+  <button id="shopButton" style="position:absolute;top:15px;right:15px;z-index:10;padding:12px;background:#b8860b;color:white;border:2px solid gold;border-radius:10px;font-weight:bold;">
+装备商店
+</button>
+
+<div id="shopPanel" style="display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:20;background:#222;color:white;padding:20px;border:3px solid gold;border-radius:12px;width:260px;text-align:center;">
+<h3>⚔ 装备商店</h3>
+<p>青龙偃月刀·强化版</p>
+<p>价格：50 金币</p>
+<p>攻击力 +20</p>
+<button id="buyWeapon">购买</button>
+<button id="closeShop">关闭</button>
+</div>
+ <button id="shopButton" style="position:absolute;top:15px;right:15px;z-index:10;padding:12px;background:#b8860b;color:white;border:2px solid gold;border-radius:10px;font-weight:bold;">
+装备商店
+</button> 
 <div id="hint">拖动左边摇杆移动英雄</div>
 
 <script>
@@ -56,6 +71,7 @@ let playerExp=0;
 let playerNextExp=100;
 let playerAttackDamage=35; 
 let playerGold=0; 
+let weaponUpgraded=false; 
 let playerDead=false;
 let enemyAttackTimer=0; 
 let enemyAttackEffectTimer=0;  
@@ -526,6 +542,34 @@ document.querySelectorAll(".skill")[1].addEventListener("click",skill1);
   document.getElementById("reviveButton").style.display="none";
   message="关羽已复活！";
   messageTimer=60;
+});
+
+document.getElementById("shopButton").addEventListener("click",()=>{
+  document.getElementById("shopPanel").style.display="block";
+});
+
+document.getElementById("closeShop").addEventListener("click",()=>{
+  document.getElementById("buyWeapon").addEventListener("click",()=>{
+  if(weaponUpgraded){
+    message="已经拥有强化版青龙偃月刀！";
+    messageTimer=60;
+    return;
+  }
+
+  if(playerGold<50){
+    message="金币不足，需要50金币！";
+    messageTimer=60;
+    return;
+  }
+
+  playerGold-=50;
+  playerAttackDamage+=20;
+  weaponUpgraded=true;
+  message="购买成功！攻击力增加20！";
+  messageTimer=90;
+  document.getElementById("buyWeapon").innerText="已购买";
+});
+  document.getElementById("shopPanel").style.display="none";
 });
   
 frame();
