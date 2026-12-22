@@ -428,9 +428,9 @@ function move(){
 }
 
 function movementLoop(){
-  updateEnemies();
   move();
-  
+  updateEnemies();
+
   requestAnimationFrame(movementLoop);
 }
 
