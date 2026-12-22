@@ -60,10 +60,10 @@ let message="";
 let messageTimer=0;
 
 const enemies=[
-  {x:180,y:-90,hp:100,maxHp:100,c:"#bd3939"},
-  {x:250,y:10,hp:100,maxHp:100,c:"#bd3939"},
-  {x:-220,y:100,hp:100,maxHp:100,c:"#bd3939"},
-  {x:80,y:180,hp:100,maxHp:100,c:"#bd3939"}
+  {x:180,y:-90,hp:100,maxHp:100,c:"#bd3939",deathTimer:0},
+  {x:250,y:10,hp:100,maxHp:100,c:"#bd3939",deathTimer:0},
+  {x:-220,y:100,hp:100,maxHp:100,c:"#bd3939",deathTimer:0},
+  {x:80,y:180,hp:100,maxHp:100,c:"#bd3939",deathTimer:0}
 ];
 
 function iso(x,y){
