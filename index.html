@@ -25,7 +25,7 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none}
 <div id="skills">
 <button class="skill">攻击</button>
 <button class="skill">技能1</button>
-<button class="skill">技能2</button>
+<button class="skill" id="skill2Button">技能2</button>
 </div>
   <button id="reviveButton" style="display:none;position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);padding:15px 30px;background:#d69b24;color:white;font-size:20px;border:2px solid white;border-radius:12px;">
 重新复活
@@ -305,6 +305,9 @@ if(playerDead){
   
   if(attackTimer>0)attackTimer--;
   if(skill2Cooldown>0)skill2Cooldown--;
+  const skill2Button=document.getElementById("skill2Button");
+skill2Button.textContent=skill2Cooldown>0?Math.ceil(skill2Cooldown/60)+"秒":"技能2";
+skill2Button.disabled=skill2Cooldown>0;
   if(messageTimer>0){
     ctx.fillStyle="#fff";
     ctx.font="bold 20px Arial";
