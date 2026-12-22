@@ -328,7 +328,7 @@ if(dist<=60 && enemyAttackTimer<=0){
 }
       enemyAttackTimer=60;
       enemyAttackEffectTimer=12;
-      playerHitShakeTimer=10;
+      playerHitShakeTimer=18;
       message="关羽受到敌军攻击！";
       messageTimer=60;
     }
@@ -360,7 +360,7 @@ function frame(){
   
   ctx.save();
 if(playerHitShakeTimer>0){
-  ctx.translate(Math.random()*10-5,Math.random()*6-3);
+  ctx.translate(Math.random()*24-12,Math.random()*16-8);
   playerHitShakeTimer--;
 }
 hero(player.x,player.y,"#2879ee","关羽",true);
