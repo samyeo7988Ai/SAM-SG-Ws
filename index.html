@@ -58,6 +58,7 @@ let playerAttackDamage=35;
 let playerDead=false;
 let enemyAttackTimer=0; 
 let enemyAttackEffectTimer=0;  
+let playerHitShakeTimer=0;
 const camera={x:0,y:0};
 let dx=0,dy=0;
 let attackTimer=0;
@@ -327,6 +328,7 @@ if(dist<=60 && enemyAttackTimer<=0){
 }
       enemyAttackTimer=60;
       enemyAttackEffectTimer=12;
+      playerHitShakeTimer=10;
       message="关羽受到敌军攻击！";
       messageTimer=60;
     }
@@ -356,7 +358,13 @@ function frame(){
   }
 });
   
-  hero(player.x,player.y,"#2879ee","关羽",true);
+  ctx.save();
+if(playerHitShakeTimer>0){
+  ctx.translate(Math.random()*10-5,Math.random()*6-3);
+  playerHitShakeTimer--;
+}
+hero(player.x,player.y,"#2879ee","关羽",true);
+ctx.restore();
   if(enemyAttackEffectTimer>0){
   ctx.save();
   ctx.globalAlpha=enemyAttackEffectTimer/12;
