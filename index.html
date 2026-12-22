@@ -169,6 +169,11 @@ function hero(x,y,color,name,isPlayer=false,hp=100,maxHp=100){
   ctx.fillRect(p.x-18,p.y-54,36*Math.max(0,hp/maxHp),5);
 
   if(isPlayer) drawWeapon(p);
+  function damageEnemy(e,amount){
+  if(e.hp<=0)return;
+  e.hp=Math.max(0,e.hp-amount);
+  if(e.hp===0)e.deathTimer=30;
+}
 }
 
 function attack(){
@@ -193,7 +198,7 @@ function attack(){
     return;
   }
 
-  target.hp=Math.max(0,target.hp-35);
+  damageEnemy(target,35);
   attackTimer=18;
 
   message=target.hp===0?"敌军已击败！":"青龙偃月刀命中！";
@@ -212,7 +217,7 @@ function attack(){
     const d=Math.hypot(ep.x-W/2,ep.y-H/2);
 
     if(d<=260){
-      e.hp=Math.max(0,e.hp-60);
+      damageEnemy(e,60);
       hit++;
     }
   });
@@ -243,7 +248,7 @@ function skill2(){
     const d=Math.hypot(ep.x-W/2,ep.y-H/2);
 
     if(d<=100){
-      e.hp=Math.max(0,e.hp-80);
+      damageEnemy(e,80);
       hit++;
     }
   });
@@ -295,9 +300,17 @@ function frame(){
   tree(400,300);
 
   enemies.forEach(e=>{
-    if(e.hp>0)hero(e.x,e.y,e.c,"敌军",false,e.hp,e.maxHp);
-  });
-
+  if(e.hp>0){
+    hero(e.x,e.y,e.c,"敌军",false,e.hp,e.maxHp);
+  }else if(e.deathTimer>0){
+    ctx.save();
+    ctx.globalAlpha=e.deathTimer/30;
+    hero(e.x,e.y,e.c,"敌军",false,e.hp,e.maxHp);
+    ctx.restore();
+    e.deathTimer--;
+  }
+});
+  
   hero(player.x,player.y,"#2879ee","关羽",true);
     if(skill2EffectTimer>0){
   ctx.save();
