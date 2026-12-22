@@ -184,9 +184,24 @@ function hero(x,y,color,name,isPlayer=false,hp=100,maxHp=100){
 function damageEnemy(e,amount){
   if(e.hp<=0)return;
   e.hp=Math.max(0,e.hp-amount);
+
   if(e.hp===0){
-  e.deathTimer=30;
-  e.respawnTimer=300;
+    e.deathTimer=30;
+    e.respawnTimer=300;
+    playerExp+=20;
+
+    while(playerExp>=playerNextExp){
+      playerExp-=playerNextExp;
+      playerLevel++;
+      playerNextExp+=100;
+      playerMaxHP+=50;
+      playerHP=playerMaxHP;
+      playerAttackDamage+=5;
+      message="恭喜关羽升到 "+playerLevel+" 级！";
+      messageTimer=90;
+    }
+  }
+}
 }
 }
 
@@ -212,7 +227,7 @@ function attack(){
     return;
   }
 
-  damageEnemy(target,35);
+  damageEnemy(target,playerAttackDamage);
   attackTimer=18;
 
   message=target.hp===0?"敌军已击败！":"青龙偃月刀命中！";
