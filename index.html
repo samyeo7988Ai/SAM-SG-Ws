@@ -165,7 +165,7 @@ function hero(x,y,color,name,isPlayer=false,hp=100,maxHp=100){
 
   ctx.fillStyle="#222";
   ctx.fillRect(p.x-18,p.y-54,36,5);
-  ctx.fillStyle=isPlayer?"#65e66a":"#ed4444";
+  ctx.fillStyle=isPlayer?"#65e66a":(hp/maxHp>0.6?"#22cc55":hp/maxHp>0.3?"#ffcc33":"#ed4444");
   ctx.fillRect(p.x-18,p.y-54,36*Math.max(0,hp/maxHp),5);
 
   if(isPlayer) drawWeapon(p);
