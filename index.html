@@ -40,6 +40,11 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none}
 <p>价格：50 金币</p>
 <p>攻击力 +20</p>
 <button id="buyWeapon">购买</button>
+  <hr>
+<p>青龙战甲</p>
+<p>价格：80 金币</p>
+<p>最大生命值 +100</p>
+<button id="buyArmor">购买战甲</button>
 <button id="closeShop">关闭</button>
 </div>
  
@@ -70,6 +75,7 @@ let playerNextExp=100;
 let playerAttackDamage=35; 
 let playerGold=0; 
 let weaponUpgraded=false; 
+let armorUpgraded=false;
 let playerDead=false;
 let enemyAttackTimer=0; 
 let enemyAttackEffectTimer=0;  
@@ -571,7 +577,27 @@ document.getElementById("buyWeapon").addEventListener("click",()=>{
 
     document.getElementById("buyWeapon").innerText="已购买";
 });
+document.getElementById("buyArmor").addEventListener("click",()=>{
+  if(armorUpgraded){
+    message="已经拥有青龙战甲！";
+    messageTimer=60;
+    return;
+  }
 
+  if(playerGold<80){
+    message="金币不足，需要80金币！";
+    messageTimer=60;
+    return;
+  }
+
+  playerGold-=80;
+  playerMaxHP+=100;
+  playerHP=Math.min(playerMaxHP,playerHP+100);
+  armorUpgraded=true;
+  message="青龙战甲购买成功！生命值上限增加100！";
+  messageTimer=90;
+  document.getElementById("buyArmor").innerText="已购买";
+});
 
 frame();
 movementLoop();
