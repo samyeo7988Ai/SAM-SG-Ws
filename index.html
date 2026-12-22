@@ -57,6 +57,7 @@ let playerNextExp=100;
 let playerAttackDamage=35; 
 let playerDead=false;
 let enemyAttackTimer=0; 
+let enemyAttackEffectTimer=0;  
 const camera={x:0,y:0};
 let dx=0,dy=0;
 let attackTimer=0;
@@ -325,6 +326,7 @@ if(dist<=60 && enemyAttackTimer<=0){
   messageTimer=999999;
 }
       enemyAttackTimer=60;
+      enemyAttackEffectTimer=12;
       message="关羽受到敌军攻击！";
       messageTimer=60;
     }
@@ -355,6 +357,18 @@ function frame(){
 });
   
   hero(player.x,player.y,"#2879ee","关羽",true);
+  if(enemyAttackEffectTimer>0){
+  ctx.save();
+  ctx.globalAlpha=enemyAttackEffectTimer/12;
+  ctx.fillStyle="#ff2222";
+  ctx.shadowColor="#ff0000";
+  ctx.shadowBlur=25;
+  ctx.beginPath();
+  ctx.arc(W/2,H/2-10,32,0,Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+  enemyAttackEffectTimer--;
+}
     if(skill2EffectTimer>0){
   ctx.save();
   ctx.globalAlpha=skill2EffectTimer/18;
