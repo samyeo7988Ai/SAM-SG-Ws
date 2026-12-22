@@ -55,6 +55,7 @@ let playerLevel=1;
 let playerExp=0;
 let playerNextExp=100;
 let playerAttackDamage=35; 
+let playerGold=0; 
 let playerDead=false;
 let enemyAttackTimer=0; 
 let enemyAttackEffectTimer=0;  
@@ -195,6 +196,9 @@ function damageEnemy(e,amount){
     e.deathTimer=30;
     e.respawnTimer=300;
     playerExp+=20;
+    playerGold+=10;
+message="击败敌军！获得10金币！";
+messageTimer=60;
 
     while(playerExp>=playerNextExp){
       playerExp-=playerNextExp;
@@ -423,6 +427,8 @@ ctx.fillStyle="#ffffff";
 ctx.font="bold 18px Arial";
 ctx.fillText("等级："+playerLevel,W/2-100,35);
 ctx.fillText("经验："+playerExp+"/"+playerNextExp,W/2-100,60);
+  ctx.fillStyle="#ffd700";
+ctx.fillText("金币："+playerGold,W/2-100,85);
   if(playerDead){
   document.getElementById("reviveButton").style.display="block";
 }
