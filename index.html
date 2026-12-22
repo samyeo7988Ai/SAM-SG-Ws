@@ -391,7 +391,11 @@ function frame(){
     ctx.fillRect(W/2-30,H/2-65,60,7);
     ctx.fillStyle="#22cc55";
     ctx.fillRect(W/2-30,H/2-65,60*(playerHP/playerMaxHP),7);
-if(playerDead){
+ctx.fillStyle="#ffffff";
+ctx.font="bold 18px Arial";
+ctx.fillText("等级："+playerLevel,W/2-100,35);
+ctx.fillText("经验："+playerExp+"/"+playerNextExp,W/2-100,60);
+  if(playerDead){
   document.getElementById("reviveButton").style.display="block";
 }
   
