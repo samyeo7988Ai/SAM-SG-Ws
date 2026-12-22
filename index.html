@@ -310,7 +310,7 @@ const ep=iso(e.x,e.y);
 const screenDist=Math.hypot(ep.x-W/2,ep.y-H/2);
 
 if(dist>55){
-  const step=Math.min(2.5,dist-55);
+  const step=Math.min(4.5,dist-55);
   e.x+=(vx/dist)*step;
   e.y+=(vy/dist)*step;
 }
