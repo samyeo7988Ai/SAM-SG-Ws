@@ -55,6 +55,7 @@ let dx=0,dy=0;
 let attackTimer=0;
   let skill2Cooldown=0;
   let skill2EffectTimer=0;
+  let skill1EffectTimer=0;
 let message="";
 let messageTimer=0;
 
@@ -200,6 +201,7 @@ function attack(){
 }
   function skill1(){
   if(playerDead)return;
+    skill1EffectTimer=30;
 
   let hit=0;
 
@@ -309,6 +311,29 @@ function frame(){
   ctx.stroke();
   ctx.restore();
   skill2EffectTimer--;
+}
+  if(skill1EffectTimer>0){
+  ctx.save();
+  ctx.globalAlpha=skill1EffectTimer/30;
+  ctx.strokeStyle="#66eaff";
+  ctx.lineWidth=5;
+  ctx.shadowColor="#00ccff";
+  ctx.shadowBlur=18;
+  ctx.beginPath();
+
+  for(let i=0;i<90;i++){
+    const a=i*0.12+(30-skill1EffectTimer)*0.35;
+    const r=18+i*0.45;
+    const x=W/2+Math.cos(a)*r;
+    const y=H/2+Math.sin(a)*r;
+
+    if(i===0)ctx.moveTo(x,y);
+    else ctx.lineTo(x,y);
+  }
+
+  ctx.stroke();
+  ctx.restore();
+  skill1EffectTimer--;
 }
     ctx.fillStyle="#222";
     ctx.fillRect(W/2-30,H/2-65,60,7);
