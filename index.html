@@ -174,7 +174,9 @@ function hero(x,y,color,name,isPlayer=false,hp=100,maxHp=100){
 function damageEnemy(e,amount){
   if(e.hp<=0)return;
   e.hp=Math.max(0,e.hp-amount);
-  if(e.hp===0)e.deathTimer=30;
+  if(e.hp===0){
+  e.deathTimer=30;
+  e.respawnTimer=300;
 }
 
 function attack(){
@@ -262,7 +264,17 @@ function skill2(){
  function updateEnemies(){
   enemies.forEach(e=>{
     if(playerDead)return;
-    if(e.hp<=0)return;
+    if(e.hp<=0){
+  if(e.respawnTimer>0)e.respawnTimer--;
+
+  if(e.respawnTimer===0){
+    e.x=player.x+(Math.random()*600-300);
+    e.y=player.y+(Math.random()*600-300);
+    e.hp=e.maxHp;
+    e.deathTimer=0;
+  }
+  return;
+}
 
     const vx=player.x-e.x;
     const vy=player.y-e.y;
