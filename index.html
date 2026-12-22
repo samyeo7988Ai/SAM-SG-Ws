@@ -277,7 +277,7 @@ function skill2(){
     const d=Math.hypot(ep.x-W/2,ep.y-H/2);
 
     if(d<=100){
-      damageEnemy(e,80);
+      damageEnemy(e,80+(playerLevel-1)*10);
       hit++;
     }
   });
