@@ -33,6 +33,9 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none}
 <div id="hint">拖动左边摇杆移动英雄</div>
 
 <script>
+  window.onerror=function(msg){
+  document.body.innerHTML="<div style='color:white;background:#222;padding:20px;font-size:18px'>游戏错误：<br>"+msg+"</div>";
+};
 const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
 
