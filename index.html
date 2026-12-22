@@ -310,8 +310,8 @@ const ep=iso(e.x,e.y);
 const screenDist=Math.hypot(ep.x-W/2,ep.y-H/2);
 
 if(dist>55){
-  e.x+=(vx/dist)*0.8;
-  e.y+=(vy/dist)*0.8;
+  e.x+=(vx/dist)*1.2;
+  e.y+=(vy/dist)*1.2;
 }
 
 if(screenDist<=35 && enemyAttackTimer<=0){
