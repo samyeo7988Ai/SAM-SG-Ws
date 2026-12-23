@@ -49,6 +49,11 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none}
 <p>价格：60 金币</p>
 <p>移动速度 +50%</p>
 <button id="buyBoots">购买赤兔战靴（60金币）</button>
+<hr>
+<p>🐉 青龙护符</p>
+<p>价格：100 金币</p>
+<p>每次升级额外增加100最大生命值</p>
+<button id="buyAmulet">购买青龙护符（100金币）</button>
 <button id="closeShop">关闭</button>
 </div>
  
@@ -80,6 +85,10 @@ let playerAttackDamage=35;
 let playerGold=0; 
 let weaponUpgraded=false; 
 let bootsUpgraded=false; 
+let amuletUpgraded=false; 
+let bootsUpgraded=false;
+let amuletUpgraded=false;
+let playerMoveSpeed=3;
 let playerMoveSpeed=3;
 let armorUpgraded=false;
 let playerDead=false;
@@ -230,7 +239,7 @@ messageTimer=60;
       playerExp-=playerNextExp;
       playerLevel++;
       playerNextExp+=100;
-      playerMaxHP+=50;
+      playerMaxHP+=amuletUpgraded?150:50;
       playerHP=playerMaxHP;
       playerAttackDamage+=5;
       message="恭喜关羽升到 "+playerLevel+" 级！";
@@ -623,6 +632,25 @@ document.getElementById("buyArmor").addEventListener("click",()=>{
   message="赤兔战靴购买成功！移动速度提升50%！";
   messageTimer=90;
   document.getElementById("buyBoots").innerText="已购买";
+});
+  document.getElementById("buyAmulet").addEventListener("click",()=>{
+  if(amuletUpgraded){
+    message="已经拥有青龙护符！";
+    messageTimer=60;
+    return;
+  }
+
+  if(playerGold<100){
+    message="金币不足，需要100金币！";
+    messageTimer=60;
+    return;
+  }
+
+  playerGold-=100;
+  amuletUpgraded=true;
+  message="青龙护符购买成功！升级生命奖励增加！";
+  messageTimer=90;
+  document.getElementById("buyAmulet").innerText="已购买";
 });
 frame();
 movementLoop();
